@@ -7,8 +7,7 @@
  *   List of tokens.
  */
 export function parse(value) {
-  const input = String(value || '').trim()
-  return input ? input.split(/[ \t\n\r\f]+/g) : []
+  return String(value || '').match(/[^ \t\n\r\f]+/g) || []
 }
 
 /**
@@ -20,5 +19,5 @@ export function parse(value) {
  *   Space-separated tokens.
  */
 export function stringify(values) {
-  return values.join(' ').trim()
+  return parse(values.join(' ')).join(' ')
 }

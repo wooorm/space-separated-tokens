@@ -84,7 +84,8 @@ Parse space-separated tokens (`string`) to an array of strings
 Serialize an array of strings or numbers (`Array<string|number>`) to
 space-separated tokens (`string`).
 
-> 👉 **Note**: it’s not possible to specify empty or whitespace only values.
+> 👉 **Note**: it’s not possible to specify empty or
+> [ASCII whitespace][whitespace] only values.
 
 ## Types
 
@@ -152,5 +153,7 @@ This package is safe.
 [author]: https://wooorm.com
 
 [spec]: https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#space-separated-tokens
+
+[whitespace]: https://infra.spec.whatwg.org/#ascii-whitespace
 
 [hast]: https://github.com/syntax-tree/hast

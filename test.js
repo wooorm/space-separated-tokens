@@ -30,6 +30,20 @@ test('space-separated-tokens', async function (t) {
       ['foo', 'bar', '💩'],
       'should work'
     )
+
+    for (const character of ['\u{A0}', '\v', '\u{FEFF}']) {
+      assert.deepEqual(
+        parse(character + 'foo bar' + character),
+        [character + 'foo', 'bar' + character],
+        'should keep non-HTML whitespace at the edges'
+      )
+
+      assert.deepEqual(
+        parse(' ' + character + ' '),
+        [character],
+        'should support a token of only non-HTML whitespace'
+      )
+    }
   })
 
   await t.test('.stringify()', () => {
@@ -70,5 +84,25 @@ test('space-separated-tokens', async function (t) {
       'a b d d',
       'should do its best'
     )
+
+    assert.deepEqual(
+      stringify(['a', '', 'b']),
+      'a b',
+      'should ignore empty entries in the middle'
+    )
+
+    for (const character of ['\u{A0}', '\v', '\u{FEFF}']) {
+      assert.deepEqual(
+        stringify([character + 'foo', 'bar' + character]),
+        character + 'foo bar' + character,
+        'should keep non-HTML whitespace at the edges'
+      )
+
+      assert.deepEqual(
+        stringify([character]),
+        character,
+        'should support a token of only non-HTML whitespace'
+      )
+    }
   })
 })
